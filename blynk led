@@ -1,0 +1,47 @@
+/* Isi dengan data dari Blynk Device Info */
+#define BLYNK_TEMPLATE_ID   "MASUKKAN_TEMPLATE_ID_DISINI"
+#define BLYNK_TEMPLATE_NAME "MASUKKAN_TEMPLATE_NAME_DISINI"
+#define BLYNK_AUTH_TOKEN    "MASUKKAN_AUTH_TOKEN_DISINI"
+
+#define BLYNK_PRINT Serial
+
+#include <WiFi.h>
+#include <WiFiClient.h>
+#include <BlynkSimpleEsp32.h>
+
+// Konfigurasi WiFi
+char ssid[] = "NAMA_WIFI_ANDA";
+char pass[] = "PASSWORD_WIFI_ANDA";
+
+// Tentukan Pin LED
+#define LED_PIN 2 // GPIO 2 (Biasanya LED internal ESP32)
+
+// Fungsi yang dijalankan setiap kali tombol di aplikasi Blynk ditekan
+BLYNK_WRITE(V3) {
+  int statusTombol = param.asInt(); // Mengambil nilai 0 atau 1 dari widget
+  
+  if (statusTombol == 1) {
+    digitalWrite(LED_PIN, HIGH);   // Nyalakan LED
+    Serial.println("LED dinyalakan melalui Blynk");
+  } else {
+    digitalWrite(LED_PIN, LOW);    // Matikan LED
+    Serial.println("LED dimatikan melalui Blynk");
+  }
+}
+
+void setup() {
+  // Inisialisasi Serial untuk debugging
+  Serial.begin(115200);
+
+  // Set pin LED sebagai OUTPUT
+  pinMode(LED_PIN, OUTPUT);
+
+  // Hubungkan ke Blynk Cloud
+  Blynk.begin(BLYNK_AUTH_TOKEN, ssid, pass);
+  
+  Serial.println("Sistem Siap!");
+}
+
+void loop() {
+  Blynk.run();
+}
